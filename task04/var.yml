@@ -1,0 +1,15 @@
+---
+- name: Install java, tomcat and Deploy WAR
+  hosts: server1
+  become: yes
+
+
+  vars:
+    java_version: openjdk-21-jdk
+    java_version: openjdk-17-jdk 
+  tasks:
+
+    - name: check the java version
+      debug:
+       msg:
+               - "Java Version: {{ java_version }}"

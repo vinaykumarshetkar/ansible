@@ -1,0 +1,14 @@
+---
+- name: Check Jenkins status
+  hosts: local
+  become: true
+  become_user: jenkins
+
+  tasks:
+    - name: Jenkins status
+      command: systemctl is-active jenkins
+      register: jenkins_status
+
+    - name: Display Jenkins status
+      debug:
+        var: jenkins_status.stdout_lines
