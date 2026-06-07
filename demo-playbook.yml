@@ -1,0 +1,11 @@
+---
+- name: Demo playbook
+  hosts: server1
+  become: true
+
+  tasks:  
+   - name: copy file from ansible mgt node to client machine 
+     copy: 
+      src: /home/vinay/Desktop/file
+      dest: /home/azureuser/node
+

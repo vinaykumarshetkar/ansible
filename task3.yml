@@ -1,0 +1,41 @@
+---
+- name: Install Java, Tomcat and Deploy Application
+  hosts: server1
+  become: true
+
+  tasks:
+    - name: Install java
+      apt:
+        name: openjdk-17-jdk
+        state: present
+        update_cache: yes
+
+    - name: Create Tomcat directory
+      file:
+        path: /home/azureuser/node/tomcat
+        state: directory
+        mode: '0755'
+
+    - name: Download the Tomcat
+      command: curl -L https://dlcdn.apache.org/tomcat/tomcat-9/v9.0.118/bin/apache-tomcat-9.0.118.tar.gz
+      arges:
+        creates: /tmp/tomcat.tar.gz
+
+    - name: Extract Tomcat archive
+      unarchive:
+        src: /tmp/tomcat.tar.gz
+        dest: /home/azureuser/node/tomcat
+        remote_src: yes
+        extra_opts: [--strip-components=1] # Strips the top-level directory inside the tarball so files sit directly in /tomcat
+
+    - name: Ensure Tomcat scripts are executable
+      file:
+        path: /home/azureuser/node/tomcat/bin/startup.sh
+        mode: '0755'
+
+    - name: Start Tomcat service
+      shell: /home/azureuser/node/tomcat/bin/startup.sh
+      environment:
+        JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64 # Standard path for Ubuntu/Debian openjdk-17
+      args:
+        executable: /bin/bash
