@@ -1,0 +1,25 @@
+---
+- name: Check the java version and create a tomcat dir
+  hosts: local
+
+  vars_files:
+    - var.yml
+  tasks:
+    - name: Install java
+      ansible.builtin.apt:
+        name: "{{ java_version }}"
+        state: present
+
+    - name: Check Java version
+      ansible.builtin.command: java --version
+      register: java_version
+      changed_when: false
+
+    - name: Display Java version
+      ansible.builtin.debug:
+        var: java_version.stdout
+
+    - name: Create Tomcat directory
+      ansible.builtin.file:
+        path: "{{ tomcat_dir }}"
+        state: directory

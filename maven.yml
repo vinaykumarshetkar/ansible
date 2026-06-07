@@ -1,0 +1,11 @@
+---
+- name: Run maven build
+  hosts: local
+  become: yes
+  become_user: azureuser
+
+  tasks:
+    - name: mvn cmd
+      shell: "mvn clean install"
+      args:
+        chdir: /home/azureuser/Amazon_project/Amazon

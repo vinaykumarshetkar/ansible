@@ -1,0 +1,2 @@
+java_version: openjdk-17-jdk
+tomcat_dir: /home/azureuser/tomcat/child_tomcat

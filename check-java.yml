@@ -1,0 +1,23 @@
+---
+- name: check java and apt cache
+  hosts: all
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+      tags: never
+      
+    - name: check for java version
+      shell: java --version
+      register: java_version
+      changed_when: false
+      tags: check_java
+    - name: Display Java version
+      debug:
+        var: java_version.stdout_lines
+      tags: check_java
+    - name: ping test
+      ping:
+      tags: always
+      
