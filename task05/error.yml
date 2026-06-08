@@ -1,0 +1,35 @@
+---
+- name: ansible all states demo
+  hosts: all
+  become: yes
+  tasks:
+    - name: Show java version
+      command: java --version
+      register: java_output
+      changed_when: false
+    - name: Display version
+      debug:
+        var: java_output.stdout_lines
+    - block:
+        - name: Force failure task
+          command: /bin/false
+          register: fail_task
+          failed_when: true
+      rescue:
+        - name: Handle failure
+          debug:
+            msg: Task failed, calling handler logic
+      always:
+        - name: Notify handler manually
+          debug:
+            msg: Triggering handler after failure
+      notify: failure_handler1
+    - name: Skipped task example
+      debug:
+        msg: this runs only on windows
+      when: ansible_os_family == "Windows"
+  handlers:
+    - name: failure_handler
+      debug:
+        msg: Handler triggered due to failure scenario
+

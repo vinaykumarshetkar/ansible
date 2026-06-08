@@ -1,0 +1,28 @@
+- name: ansible all states demo
+  hosts: all
+  become: yes
+
+  tasks:
+
+    # 🟢 OK state
+    - name: Show java version (OK state)
+      command: java --version
+      register: java_output
+      changed_when: false
+
+    - name: Display version
+      debug:
+        var: java_output.stdout_lines
+
+
+    # 🔴 FAILED but ignored
+    - name: Force failure but ignore
+      command: /bin/false
+      ignore_errors: true
+
+
+    # ⚪ SKIPPED task
+    - name: Skipped task example
+      debug:
+        msg: "this runs only on windows"
+      when: ansible_os_family == "Windows"
